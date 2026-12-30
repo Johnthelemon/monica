@@ -1,0 +1,49 @@
+/* Design tokens – Variante B (see concept.md § 4) */
+:root {
+  /* Surfaces */
+  --color-night: #1c1714;
+  --color-night-raised: #2b2420;
+  --color-night-line: #4a3e35;
+  --color-cream: #fbf5ec;
+  --color-card: #ffffff;
+  --color-card-line: #e6d9c8;
+
+  /* Text */
+  --color-ink: #2a211b;
+  --color-ink-muted: #6e5c4e;
+  --color-on-night: #f3e9dc;
+  --color-on-night-muted: #cdbfb0;
+
+  /* Accents */
+  --color-amber: #f0a040;
+  --color-rust: #b04a17;
+  --color-rust-dark: #8a3810;
+
+  /* Difficulty */
+  --color-easy-bg: #ddefd3;
+  --color-easy-fg: #2f6327;
+  --color-medium-bg: #fbe5bc;
+  --color-medium-fg: #7a4e00;
+  --color-hard-bg: #f7d3ca;
+  --color-hard-fg: #9a2e1b;
+
+  /* Node categories */
+  --color-node-vegetable: #5e7f3c;
+  --color-node-pantry: #8c6a1e;
+  --color-node-function: #b8561f;
+
+  /* Type */
+  --font-hand: 'Homemade Apple', cursive;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Shape */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 24px;
+
+  /* Safe areas (notch / home indicator) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}

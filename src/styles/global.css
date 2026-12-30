@@ -1,0 +1,144 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  padding-bottom: calc(104px + var(--safe-bottom));
+}
+
+/* Header */
+.app-header {
+  background: var(--color-night);
+  color: var(--color-on-night);
+  padding: calc(var(--safe-top) + 14px) 20px 18px;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-logo {
+  font-family: var(--font-hand);
+  font-size: 36px;
+  line-height: 54px;
+  color: var(--color-amber);
+  margin: 0;
+  font-weight: 400;
+}
+
+.star-chip {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 20px;
+  border: 1px solid var(--color-night-line);
+  background: var(--color-night-raised);
+  color: var(--color-on-night);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Empty state */
+.empty {
+  padding: 48px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  margin: 0;
+}
+
+.empty p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+  max-width: 300px;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + var(--safe-bottom));
+  height: 64px;
+  padding: 0 10px;
+  background: var(--color-night);
+  border-radius: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(28, 23, 20, 0.25);
+}
+
+.nav-button {
+  width: 52px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--color-on-night-muted);
+  border-radius: 24px;
+}
+
+.nav-button[aria-current='page'] {
+  color: var(--color-amber);
+}
+
+.nav-add {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  border: 0;
+  background: var(--color-amber);
+  color: var(--color-night);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
