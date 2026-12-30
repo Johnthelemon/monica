@@ -27,7 +27,9 @@
 - ✔ 5.1, 5.2, 5.4 (Allergien): Startliste, Suche nach Name/Zutat, Kategorien, Profil mit Allergien und „Tauschen“
 - ✔ 0.3 + 2.1–2.4, 2.6: Supabase-Projekt, Tabellen mit Sicherheitsregeln (`supabase/migrations/`), Foto-Bucket, Bewertungen pro Gerät, Autor-Login per E-Mail + Passwort (Code-Mail geht im Gratis-Plan nicht), Beispielrezepte als Rückfall
 - ✔ 6.1–6.7: Node-Editor (React Flow, Punkte-Raster mit Tropfen-Welle, Zutaten-Menü zum Ziehen, Mengen, Funktionen mit Zeit/Temperatur, Verbinden, Tabellen-Vorschau, Details mit Fotos, Speichern/Bearbeiten/Löschen, Entwurf bleibt auf dem Gerät)
-- ⏳ 6.8: Julius baut das erste eigene Rezept und gibt Feedback
+- ✔ Editor-Umbau nach Feedback F-08–F-15 (Suchleiste unten, Auswählen + „Was passiert damit?“, Auto-Anordnung, Mülleimer, passende Schritt-Optionen, Schnelleingabe, Live-Zeit/kcal)
+- ⏳ Julius: Screenshot vom „Bildschirm-Test“ (Profil, ganz unten) → Leerraum unten beheben (F-09/F-06); Feedback zum neuen Editor (6.8)
+- ⏳ Danach Lücken bis Phase 6 schließen: 4.5 Fotos wischen, 5.3 Filter Zeit/Niveau, 5.4 Abneigungen, 3.1 mehr Lebensmittel → dann Phase 7 Kochmodus
 
 ---
 
