@@ -112,6 +112,8 @@ export interface GraphEdge {
 export interface RecipeGraph {
   nodes: GraphNode[];
   edges: GraphEdge[];
+  /** Node positions on the editor canvas; computed from the TRN layout when missing. */
+  layout?: Record<string, { x: number; y: number }>;
 }
 
 export type RecipeCategory =

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
+import { createStore } from './store';
 import { supabase } from './supabase';
 
 export interface AuthState {
@@ -24,28 +24,32 @@ export async function signOut(): Promise<void> {
   await supabase.auth.signOut();
 }
 
+// Remembers the admin flag so the "+" button shows up offline and without a flash.
+const lastAdmin = createStore<boolean>(false, 'monica.isAdmin.v1');
+const state = createStore<AuthState>({ session: null, isAdmin: lastAdmin.get(), loading: true });
+
+async function check(session: Session | null) {
+  // Screenshot builds (`vite build --mode screens`) act as the author; removed from real builds.
+  let isAdmin = import.meta.env.MODE === 'screens';
+  if (session) {
+    const { data, error } = await supabase.rpc('is_admin');
+    isAdmin = error ? lastAdmin.get() : data === true;
+  }
+  lastAdmin.set(isAdmin);
+  state.set({ session, isAdmin, loading: false });
+}
+
+let started = false;
+function ensureStarted() {
+  if (started) return;
+  started = true;
+  void supabase.auth.getSession().then(({ data }) => check(data.session));
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event !== 'INITIAL_SESSION') void check(session);
+  });
+}
+
 export function useAuth(): AuthState {
-  const [state, setState] = useState<AuthState>({ session: null, isAdmin: false, loading: true });
-
-  useEffect(() => {
-    let active = true;
-    const check = async (session: Session | null) => {
-      let isAdmin = false;
-      if (session) {
-        const { data } = await supabase.rpc('is_admin');
-        isAdmin = data === true;
-      }
-      if (active) setState({ session, isAdmin, loading: false });
-    };
-    void supabase.auth.getSession().then(({ data }) => check(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      void check(session);
-    });
-    return () => {
-      active = false;
-      data.subscription.unsubscribe();
-    };
-  }, []);
-
-  return state;
+  ensureStarted();
+  return state.use();
 }

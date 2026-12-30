@@ -115,3 +115,9 @@ export async function saveRecipe(recipe: NewRecipe & { id?: string }): Promise<s
   await refreshRecipes();
   return (data as { id: string }).id;
 }
+
+export async function deleteRecipe(id: string): Promise<void> {
+  const { error } = await supabase.from('recipes').delete().eq('id', id);
+  if (error) throw error;
+  await refreshRecipes();
+}

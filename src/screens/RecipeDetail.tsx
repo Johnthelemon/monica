@@ -8,7 +8,8 @@ import { useProfile } from '../lib/profile';
 import { allergenHits, DIFFICULTY_LABELS, ingredientName } from '../lib/recipe';
 import { useRecipes } from '../lib/recipes';
 import { StarRating } from '../components/StarRating';
-import { goBack } from '../lib/router';
+import { useAuth } from '../lib/auth';
+import { goBack, href } from '../lib/router';
 import { Placeholder } from './Placeholder';
 
 const DIFFICULTY_LEVEL = { easy: 1, medium: 2, hard: 3 } as const;
@@ -34,6 +35,7 @@ export function RecipeDetail({ id }: { id: string }) {
 
 function RecipeView({ recipe, canRate }: { recipe: Recipe; canRate: boolean }) {
   const profile = useProfile();
+  const { isAdmin } = useAuth();
   const [servings, setServings] = useState(recipe.servings);
   const [swaps, setSwaps] = useState<Record<string, string>>({});
 
@@ -58,6 +60,11 @@ function RecipeView({ recipe, canRate }: { recipe: Recipe; canRate: boolean }) {
         <button className="detail-back" aria-label="Zurück" onClick={() => goBack()}>
           <Icon name="back" size={22} strokeWidth={2} />
         </button>
+        {isAdmin && canRate && (
+          <a className="detail-edit" href={href({ name: 'editor', id: recipe.id })}>
+            <Icon name="edit" size={18} strokeWidth={2} /> Bearbeiten
+          </a>
+        )}
       </div>
 
       <div className="detail-body">

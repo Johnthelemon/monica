@@ -24,7 +24,8 @@
 - ✔ 4.1–4.4: Graph → TRN (`src/lib/trn.ts`, getestet), Rezeptansicht, Nährwerte, Portionen; 4 Beispielrezepte
 - ✔ 5.1, 5.2, 5.4 (Allergien): Startliste, Suche nach Name/Zutat, Kategorien, Profil mit Allergien und „Tauschen“
 - ✔ 0.3 + 2.1–2.4, 2.6: Supabase-Projekt, Tabellen mit Sicherheitsregeln (`supabase/migrations/`), Foto-Bucket, Bewertungen pro Gerät, Autor-Login per E-Mail + Passwort (Code-Mail geht im Gratis-Plan nicht), Beispielrezepte als Rückfall
-- ⏳ Phase 6: Node-Editor
+- ✔ 6.1–6.7: Node-Editor (React Flow, Punkte-Raster mit Tropfen-Welle, Zutaten-Menü zum Ziehen, Mengen, Funktionen mit Zeit/Temperatur, Verbinden, Tabellen-Vorschau, Details mit Fotos, Speichern/Bearbeiten/Löschen, Entwurf bleibt auf dem Gerät)
+- ⏳ 6.8: Julius baut das erste eigene Rezept und gibt Feedback
 
 ---
 

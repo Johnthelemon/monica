@@ -1,11 +1,15 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { BottomNav, type Tab } from './components/BottomNav';
 import { Header } from './components/Header';
-import { href, useRoute } from './lib/router';
+import { useAuth } from './lib/auth';
+import { href, navigate, useRoute } from './lib/router';
 import { Placeholder } from './screens/Placeholder';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { RecipeDetail } from './screens/RecipeDetail';
 import { RecipeList } from './screens/RecipeList';
+
+// Only the author needs the editor, so everyone else never downloads it.
+const Editor = lazy(() => import('./screens/Editor').then((m) => ({ default: m.Editor })));
 
 const placeholders: Record<Exclude<Tab, 'recipes'>, { title: string; text: string }> = {
   shopping: {
@@ -25,7 +29,15 @@ const placeholders: Record<Exclude<Tab, 'recipes'>, { title: string; text: strin
 export function App() {
   const route = useRoute();
   const [tab, setTab] = useState<Tab>('recipes');
-  const [showEditorHint, setShowEditorHint] = useState(false);
+  const { isAdmin } = useAuth();
+
+  if (route.name === 'editor') {
+    return (
+      <Suspense fallback={<div className="editor" />}>
+        <Editor key={route.id ?? 'new'} id={route.id} />
+      </Suspense>
+    );
+  }
 
   if (route.name === 'recipe') {
     return (
@@ -47,9 +59,7 @@ export function App() {
     <div className="app">
       <Header stars={0} />
       <main className="app-main">
-        {showEditorHint ? (
-          <Placeholder title="Node-Editor" text="Hier baust du bald Rezepte aus Zutaten und Funktionen zusammen." />
-        ) : tab === 'recipes' ? (
+        {tab === 'recipes' ? (
           <RecipeList />
         ) : (
           <Placeholder {...placeholders[tab]} />
@@ -58,11 +68,10 @@ export function App() {
       <BottomNav
         active={tab}
         onChange={(t) => {
-          setShowEditorHint(false);
           setTab(t);
           if (window.location.hash !== href({ name: 'home' })) window.location.hash = href({ name: 'home' });
         }}
-        onAdd={() => setShowEditorHint(true)}
+        onAdd={isAdmin ? () => navigate({ name: 'editor' }) : undefined}
       />
     </div>
   );

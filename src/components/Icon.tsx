@@ -14,7 +14,14 @@ export type IconName =
   | 'back'
   | 'user'
   | 'check'
-  | 'thermo';
+  | 'thermo'
+  | 'close'
+  | 'edit'
+  | 'more'
+  | 'trash'
+  | 'table'
+  | 'camera'
+  | 'undo';
 
 const paths: Record<IconName, ReactNode> = {
   book: (
@@ -61,6 +68,39 @@ const paths: Record<IconName, ReactNode> = {
       <path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z" />
     </>
   ),
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+  edit: (
+    <>
+      <path d="M4 20h4L19 9l-4-4L4 16z" />
+      <path d="M13.5 6.5l4 4" />
+    </>
+  ),
+  more: (
+    <>
+      <circle cx="6" cy="12" r="0.6" />
+      <circle cx="12" cy="12" r="0.6" />
+      <circle cx="18" cy="12" r="0.6" />
+    </>
+  ),
+  trash: (
+    <>
+      <path d="M4 7h16M10 11v6M14 11v6" />
+      <path d="M6 7l1 13h10l1-13M9 7V4h6v3" />
+    </>
+  ),
+  table: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M9 5v14M15 5v14M3 12h18" />
+    </>
+  ),
+  camera: (
+    <>
+      <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </>
+  ),
+  undo: <path d="M9 4L4 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-3" />,
 };
 
 interface IconProps {
