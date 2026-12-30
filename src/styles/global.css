@@ -12,9 +12,15 @@ body,
   height: 100%;
 }
 
+/* iOS tints the status bar and home-indicator area from the page background,
+   so the page itself is night-coloured and only the app surface is cream. */
+html,
+body {
+  background: var(--color-night);
+}
+
 body {
   margin: 0;
-  background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
@@ -30,13 +36,15 @@ button {
 
 .app {
   min-height: 100%;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  background: var(--color-cream);
 }
 
 .app-main {
   flex: 1;
-  padding-bottom: calc(104px + var(--safe-bottom));
+  padding-bottom: calc(88px + var(--safe-bottom));
 }
 
 /* Header */
@@ -100,17 +108,16 @@ button {
 /* Bottom navigation */
 .bottom-nav {
   position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: calc(12px + var(--safe-bottom));
-  height: 64px;
-  padding: 0 10px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(68px + var(--safe-bottom));
+  padding: 0 24px var(--safe-bottom);
   background: var(--color-night);
-  border-radius: 32px;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 6px 20px rgba(28, 23, 20, 0.25);
 }
 
 .nav-button {
