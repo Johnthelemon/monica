@@ -16,6 +16,11 @@
 
 **Ausgangslage:** Git und Node.js sind installiert. Die GitHub-CLI (`gh`) fehlt noch, Julius hat einen GitHub-Account.
 
+**Fortschritt**
+- ✔ 0.1, 0.2: GitHub-CLI installiert, eingeloggt als `Johnthelemon` (mit `workflow`-Berechtigung)
+- ✔ 1.1–1.6: Repository https://github.com/Johnthelemon/monica (öffentlich), live unter **https://johnthelemon.github.io/monica/**
+- ⏳ 1.7: aufs iPhone legen (Julius) · danach 0.3 Supabase
+
 ---
 
 ## Phase 0 – Accounts & Werkzeuge
