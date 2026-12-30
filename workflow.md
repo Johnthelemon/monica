@@ -16,6 +16,8 @@
 
 **Ausgangslage:** Git und Node.js sind installiert. Die GitHub-CLI (`gh`) fehlt noch, Julius hat einen GitHub-Account.
 
+**Feedback:** Rückmeldungen von Julius und was daraus wurde stehen in `feedback.md` (Nummern F-01 …). Commits, die eine davon umsetzen, nennen die Nummer.
+
 **Fortschritt**
 - ✔ 0.1, 0.2: GitHub-CLI installiert, eingeloggt als `Johnthelemon` (mit `workflow`-Berechtigung)
 - ✔ 1.1–1.6: Repository https://github.com/Johnthelemon/monica (öffentlich), live unter **https://johnthelemon.github.io/monica/**
