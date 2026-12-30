@@ -19,7 +19,11 @@
 **Fortschritt**
 - ✔ 0.1, 0.2: GitHub-CLI installiert, eingeloggt als `Johnthelemon` (mit `workflow`-Berechtigung)
 - ✔ 1.1–1.6: Repository https://github.com/Johnthelemon/monica (öffentlich), live unter **https://johnthelemon.github.io/monica/**
-- ⏳ 1.7: aufs iPhone legen (Julius) · danach 0.3 Supabase
+- ✔ 1.7: Icon liegt auf dem iPhone
+- ✔ 3.1/3.2 (Teil 1): ~110 Lebensmittel mit Nährwerten, Allergenen, Alternativen (`src/data/foods.ts`), 27 Funktionen (`src/data/actions.ts`)
+- ✔ 4.1–4.4: Graph → TRN (`src/lib/trn.ts`, getestet), Rezeptansicht, Nährwerte, Portionen; 4 Beispielrezepte
+- ✔ 5.1, 5.2, 5.4 (Allergien): Startliste, Suche nach Name/Zutat, Kategorien, Profil mit Allergien und „Tauschen“
+- ⏳ 0.3 Supabase-Account (Julius) → dann Phase 2 (Cloud)
 
 ---
 
