@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import type { Difficulty, RecipeCategory } from '../data/types';
 import { Icon } from '../components/Icon';
+import { TrnTable } from '../components/TrnTable';
 import { dietOf, problemsOf, type Draft } from '../lib/editor';
 import { uploadPhoto } from '../lib/photos';
-import { CATEGORY_LABELS, DIFFICULTY_LABELS } from '../lib/recipe';
+import { CATEGORY_LABELS, DIFFICULTY_LABELS, formatMinutes } from '../lib/recipe';
 
 interface DetailsSheetProps {
   draft: Draft;
+  /** Total time worked out from the steps. */
+  computedMinutes: number;
   onChange: (draft: Draft) => void;
   onClose: () => void;
   onSave: () => Promise<void>;
@@ -16,14 +19,14 @@ interface DetailsSheetProps {
 
 const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
 
-/** Name, photos, category, servings, difficulty and time – then save. */
-export function DetailsSheet({ draft, onChange, onClose, onSave, onDelete, onDiscard }: DetailsSheetProps) {
+/** Table preview, then name, photos, category, servings, difficulty and time – then save. */
+export function DetailsSheet({ draft, computedMinutes, onChange, onClose, onSave, onDelete, onDiscard }: DetailsSheetProps) {
   const [uploading, setUploading] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const problems = problemsOf(draft);
   const diet = dietOf(draft.graph);
-  const stepMinutes = draft.graph.nodes.reduce((sum, n) => sum + (n.kind === 'step' ? (n.minutes ?? 0) : 0), 0);
+  const connected = draft.graph.edges.length > 0;
 
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => onChange({ ...draft, [key]: value });
 
@@ -71,14 +74,17 @@ export function DetailsSheet({ draft, onChange, onClose, onSave, onDelete, onDis
 
   return (
     <div className="details">
-      <header className="details-head">
-        <button className="icon-button" aria-label="Zurück zum Editor" onClick={onClose}>
-          <Icon name="back" size={22} strokeWidth={2} />
-        </button>
-        <h2>Rezept-Details</h2>
-      </header>
-
       <div className="details-body">
+        <h2 className="details-title">Fast fertig</h2>
+
+        <section className="details-preview" aria-label="Vorschau der Tabelle">
+          {connected ? (
+            <TrnTable graph={draft.graph} factor={1} allergies={[]} />
+          ) : (
+            <p className="details-hint">Sobald Zutaten mit dem fertigen Gericht verbunden sind, erscheint hier die Tabelle.</p>
+          )}
+        </section>
+
         <label className="field">
           <span>Name</span>
           <input value={draft.title} placeholder="z. B. Omas Gulasch" onChange={(e) => set('title', e.target.value)} />
@@ -145,16 +151,21 @@ export function DetailsSheet({ draft, onChange, onClose, onSave, onDelete, onDis
               <input
                 inputMode="numeric"
                 value={draft.timeMinutes || ''}
-                onChange={(e) => set('timeMinutes', Math.max(0, parseInt(e.target.value, 10) || 0))}
+                placeholder="0"
+                onChange={(e) => onChange({ ...draft, timeManual: true, timeMinutes: Math.max(0, parseInt(e.target.value, 10) || 0) })}
               />
               <span>min</span>
             </span>
           </label>
         </div>
-        {stepMinutes > 0 && stepMinutes !== draft.timeMinutes && (
-          <button className="link-button" onClick={() => set('timeMinutes', stepMinutes)}>
-            Zeiten der Schritte zusammen: {stepMinutes} min übernehmen
+        {draft.timeManual && computedMinutes > 0 && computedMinutes !== draft.timeMinutes ? (
+          <button className="link-button" onClick={() => onChange({ ...draft, timeManual: false, timeMinutes: computedMinutes })}>
+            Laut Schritten: {formatMinutes(computedMinutes)} – übernehmen
           </button>
+        ) : (
+          !draft.timeManual && (
+            <small className="details-hint">Aus den Schritten berechnet. Vorbereitung wie Schneiden zählt nicht mit – rechne sie gern dazu.</small>
+          )
         )}
 
         <div className="field">
@@ -171,10 +182,18 @@ export function DetailsSheet({ draft, onChange, onClose, onSave, onDelete, onDis
         <div className="field">
           <span>Ernährung</span>
           <div className="details-chips">
-            <button className="chip" aria-pressed={draft.vegetarian} onClick={() => onChange({ ...draft, dietManual: true, vegetarian: !draft.vegetarian, vegan: draft.vegetarian ? false : draft.vegan })}>
+            <button
+              className="chip"
+              aria-pressed={draft.vegetarian}
+              onClick={() => onChange({ ...draft, dietManual: true, vegetarian: !draft.vegetarian, vegan: draft.vegetarian ? false : draft.vegan })}
+            >
               Vegetarisch
             </button>
-            <button className="chip" aria-pressed={draft.vegan} onClick={() => onChange({ ...draft, dietManual: true, vegan: !draft.vegan, vegetarian: draft.vegan ? draft.vegetarian : true })}>
+            <button
+              className="chip"
+              aria-pressed={draft.vegan}
+              onClick={() => onChange({ ...draft, dietManual: true, vegan: !draft.vegan, vegetarian: draft.vegan ? draft.vegetarian : true })}
+            >
               Vegan
             </button>
             <button className="chip" aria-pressed={draft.original ?? false} onClick={() => set('original', !draft.original)}>
@@ -202,17 +221,25 @@ export function DetailsSheet({ draft, onChange, onClose, onSave, onDelete, onDis
         )}
         {error && <p className="details-error">{error}</p>}
 
+        <div className="details-more">
+          <button className="link-button" disabled={busy} onClick={onDiscard}>
+            {draft.id ? 'Änderungen verwerfen' : 'Entwurf verwerfen'}
+          </button>
+          {onDelete && (
+            <button className="details-delete" disabled={busy} onClick={() => void remove()}>
+              Rezept löschen
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="details-bar">
+        <button className="details-back" onClick={onClose}>
+          <Icon name="back" size={20} strokeWidth={2.2} /> Editor
+        </button>
         <button className="btn-primary" disabled={busy || uploading > 0 || problems.messages.length > 0} onClick={() => void save()}>
           {busy ? 'Speichert …' : draft.id ? 'Änderungen speichern' : 'Rezept speichern'}
         </button>
-        <button className="link-button details-discard" disabled={busy} onClick={onDiscard}>
-          {draft.id ? 'Änderungen verwerfen' : 'Entwurf verwerfen'}
-        </button>
-        {onDelete && (
-          <button className="details-delete" disabled={busy} onClick={() => void remove()}>
-            Rezept löschen
-          </button>
-        )}
       </div>
     </div>
   );

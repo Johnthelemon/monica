@@ -268,7 +268,7 @@
 
 .detail-back {
   position: absolute;
-  top: calc(var(--safe-top) + 10px);
+  top: calc(var(--safe-top) + 18px);
   left: 16px;
   width: 44px;
   height: 44px;
@@ -682,7 +682,7 @@
 
 /* ---------- Profile ---------- */
 .profile {
-  padding: calc(var(--safe-top) + 12px) 20px calc(32px + var(--safe-bottom));
+  padding: calc(var(--safe-top) + 24px) 20px calc(32px + var(--safe-bottom));
 }
 
 .profile-head {
@@ -853,4 +853,79 @@
 
 .author-message {
   color: var(--color-ink) !important;
+}
+
+.profile-test-link {
+  align-self: center;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+/* ---------- Screen test (F-06, F-09) ---------- */
+.screen-test {
+  position: relative;
+  min-height: 100vh;
+  background: #222;
+  color: #fff;
+}
+
+.screen-test-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2;
+}
+
+.screen-test-line span {
+  position: absolute;
+  bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.screen-test-line:nth-child(1) span { left: 8px; }
+.screen-test-line:nth-child(2) span { left: 80px; }
+.screen-test-line:nth-child(3) span { left: 160px; }
+.screen-test-line:nth-child(4) span { left: 240px; }
+
+.screen-test-fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  background: #b04aff;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 24px;
+}
+
+.screen-test-body {
+  padding: calc(var(--safe-top) + 24px) 20px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.screen-test-body h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.screen-test-body table {
+  font-size: 15px;
+  border-collapse: collapse;
+}
+
+.screen-test-body td {
+  padding: 3px 12px 3px 0;
+}
+
+.screen-test-body .btn-secondary {
+  border-color: #fff;
+  color: #fff;
 }

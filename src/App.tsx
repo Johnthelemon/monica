@@ -7,6 +7,7 @@ import { Placeholder } from './screens/Placeholder';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { RecipeDetail } from './screens/RecipeDetail';
 import { RecipeList } from './screens/RecipeList';
+import { ScreenTest } from './screens/ScreenTest';
 
 // Only the author needs the editor, so everyone else never downloads it.
 const Editor = lazy(() => import('./screens/Editor').then((m) => ({ default: m.Editor })));
@@ -38,6 +39,8 @@ export function App() {
       </Suspense>
     );
   }
+
+  if (route.name === 'screen-test') return <ScreenTest />;
 
   if (route.name === 'recipe') {
     return (

@@ -4,7 +4,7 @@ import type { Allergen } from '../data/types';
 import { Icon } from '../components/Icon';
 import { signIn, signOut, useAuth } from '../lib/auth';
 import { setProfile, useProfile } from '../lib/profile';
-import { goBack } from '../lib/router';
+import { goBack, href } from '../lib/router';
 
 const ALLERGENS = Object.keys(ALLERGEN_LABELS) as Allergen[];
 
@@ -45,6 +45,9 @@ export function ProfileScreen() {
       <p className="profile-note">Abneigungen (z. B. „mag keine Pilze“) kommen als Nächstes.</p>
 
       <AuthorLogin />
+      <a className="profile-test-link" href={href({ name: 'screen-test' })}>
+        Bildschirm-Test
+      </a>
     </section>
   );
 }

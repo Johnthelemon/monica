@@ -1,6 +1,6 @@
 import { getAction } from '../data/actions';
 import { getFood } from '../data/foods';
-import type { Allergen, Difficulty, IngredientNode, Recipe, RecipeCategory, StepNode, Unit } from '../data/types';
+import type { Allergen, Difficulty, Heat, IngredientNode, OvenMode, Recipe, RecipeCategory, StepNode, Unit } from '../data/types';
 import type { Profile } from './profile';
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
@@ -29,14 +29,53 @@ export function ingredientName(node: IngredientNode): string {
   return node.label ?? getFood(node.foodId)?.name ?? node.foodId;
 }
 
+/** "fein kleinschneiden", "in Scheiben schneiden" or the free-text label. */
 export function stepLabel(node: StepNode): string {
-  return node.label ?? getAction(node.action)?.label ?? node.action;
+  if (node.label) return node.label;
+  const action = getAction(node.action);
+  const base = action?.label ?? node.action;
+  return node.style && action?.options === 'cut' ? `${node.style} ${base}` : base;
 }
 
+export const HEAT_LABELS: Record<Heat, string> = {
+  low: 'schwache Hitze',
+  medium: 'mittlere Hitze',
+  high: 'starke Hitze',
+};
+
+export const OVEN_LABELS: Record<OvenMode, string> = {
+  conventional: 'Ober-/Unterhitze',
+  fan: 'Umluft',
+};
+
+/** Which settings a step can have; free-text steps may have all of them. */
+export function stepOptions(node: StepNode) {
+  const options = getAction(node.action)?.options;
+  return {
+    heat: options === 'fry',
+    oven: options === 'bake' || options === undefined,
+    minutes: options !== 'cut' && options !== 'none',
+  };
+}
+
+/** "mittlere Hitze · 8 min" or "180 °C Umluft · 25 min" – only what fits the action. */
 export function stepDetails(node: StepNode): string {
-  return [node.temperature ? `${node.temperature} °C` : '', node.minutes ? `${node.minutes} min` : '']
-    .filter(Boolean)
-    .join(' · ');
+  const allowed = stepOptions(node);
+  const parts: string[] = [];
+  if (allowed.heat && node.heat) parts.push(HEAT_LABELS[node.heat]);
+  if (allowed.oven && node.temperature) {
+    parts.push(`${node.temperature} °C${node.ovenMode ? ` ${OVEN_LABELS[node.ovenMode]}` : ''}`);
+  }
+  if (allowed.minutes && node.minutes) parts.push(formatMinutes(node.minutes));
+  return parts.join(' · ');
+}
+
+/** "25 min", "1 Std", "1 Std 30 min". */
+export function formatMinutes(minutes: number): string {
+  if (minutes < 60) return `${Math.round(minutes)} min`;
+  const h = Math.floor(minutes / 60);
+  const m = Math.round(minutes % 60);
+  return m ? `${h} Std ${m} min` : `${h} Std`;
 }
 
 /** Allergens in the recipe that the profile is allergic to, with the ingredients that carry them. */

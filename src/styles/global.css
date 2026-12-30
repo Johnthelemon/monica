@@ -53,7 +53,7 @@ button {
 .app-header {
   background: var(--color-night);
   color: var(--color-on-night);
-  padding: calc(var(--safe-top) + 14px) 20px 18px;
+  padding: calc(var(--safe-top) + 20px) 20px 18px;
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   display: flex;
   justify-content: space-between;

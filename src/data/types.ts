@@ -86,14 +86,23 @@ export interface IngredientNode {
   label?: string;
 }
 
+export type Heat = 'low' | 'medium' | 'high';
+export type OvenMode = 'conventional' | 'fan';
+
 export interface StepNode {
   id: string;
   kind: 'step';
   action: string;
   /** Free-text label; replaces the action's default label. */
   label?: string;
+  /** How to cut, e.g. "fein" or "in Scheiben" – only for cutting actions. */
+  style?: string;
+  /** Hob heat – only for frying actions. */
+  heat?: Heat;
   minutes?: number;
+  /** Oven temperature in °C – only for baking actions. */
   temperature?: number;
+  ovenMode?: OvenMode;
 }
 
 export interface ResultNode {

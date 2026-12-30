@@ -4,24 +4,44 @@ import { getFood } from '../data/foods';
 import type { GraphNode, IngredientNode, StepNode } from '../data/types';
 import { FoodIcon } from '../components/FoodIcon';
 import { Icon } from '../components/Icon';
-import { actionIcon, formatAmount, ingredientName, stepDetails, stepLabel } from '../lib/recipe';
+import { actionIcon, formatAmount, formatMinutes, ingredientName, stepDetails, stepLabel } from '../lib/recipe';
 
 export interface NodeData extends Record<string, unknown> {
   node: GraphNode;
   /** Not (yet) connected to the finished dish. */
   loose?: boolean;
+  /** Part of the current selection ("Was passiert damit?"). */
+  picked?: boolean;
+  /** A block is being dragged onto this one and would connect. */
+  target?: boolean;
+  /** Result only: name and live numbers. */
   title?: string;
+  minutes?: number;
+  kcal?: number;
 }
 
 export type FlowNode = Node<NodeData>;
 
-function IngredientView({ data, selected }: NodeProps<FlowNode>) {
+function classes(base: string, data: NodeData) {
+  return [base, data.picked && 'is-picked', data.loose && 'is-loose', data.target && 'is-target'].filter(Boolean).join(' ');
+}
+
+function Check() {
+  return (
+    <span className="fnode-check" aria-hidden="true">
+      <Icon name="check" size={12} strokeWidth={3} />
+    </span>
+  );
+}
+
+function IngredientView({ data }: NodeProps<FlowNode>) {
   const node = data.node as IngredientNode;
   const category = getFood(node.foodId)?.category ?? 'pantry';
   return (
-    <div className={`fnode fnode-ingredient cat-${category}${selected ? ' is-selected' : ''}${data.loose ? ' is-loose' : ''}`}>
+    <div className={classes(`fnode fnode-ingredient cat-${category}`, data)}>
+      {data.picked && <Check />}
       <span className="fnode-icon">
-        <FoodIcon foodId={node.foodId} size={30} />
+        <FoodIcon foodId={node.foodId} size={28} />
       </span>
       <span className="fnode-text">
         <span className="fnode-name">{ingredientName(node)}</span>
@@ -32,16 +52,16 @@ function IngredientView({ data, selected }: NodeProps<FlowNode>) {
   );
 }
 
-function StepView({ data, selected }: NodeProps<FlowNode>) {
+function StepView({ data }: NodeProps<FlowNode>) {
   const node = data.node as StepNode;
   const icon = actionIcon(node.action);
   const details = stepDetails(node);
   return (
-    <div className={`fnode fnode-step${selected ? ' is-selected' : ''}${data.loose ? ' is-loose' : ''}`}>
+    <div className={classes('fnode fnode-step', data)}>
+      {data.picked && <Check />}
       <Handle type="target" position={Position.Left} className="fnode-port" />
-      <span className="fnode-head">Funktion</span>
       <span className="fnode-step-body">
-        {icon ? <img src={icon} alt="" width={26} height={26} /> : <span className="fnode-step-dot" />}
+        {icon ? <img src={icon} alt="" width={24} height={24} /> : <span className="fnode-step-dot" />}
         <span className="fnode-text">
           <span className="fnode-name">{stepLabel(node)}</span>
           {details && <span className="fnode-sub">{details}</span>}
@@ -52,16 +72,24 @@ function StepView({ data, selected }: NodeProps<FlowNode>) {
   );
 }
 
-function ResultView({ data, selected }: NodeProps<FlowNode>) {
+function ResultView({ data }: NodeProps<FlowNode>) {
   return (
-    <div className={`fnode fnode-result${selected ? ' is-selected' : ''}`}>
+    <div className={classes('fnode fnode-result', data)}>
       <Handle type="target" position={Position.Left} className="fnode-port" />
       <span className="fnode-result-icon">
         <Icon name="hat" size={22} strokeWidth={2} />
       </span>
       <span className="fnode-text">
-        <span className="fnode-head-inline">Fertig</span>
         <span className="fnode-name">{data.title || 'Dein Gericht'}</span>
+        <span className="fnode-stats">
+          {data.minutes ? (
+            <span>
+              <Icon name="clock" size={12} strokeWidth={2.6} /> {formatMinutes(data.minutes)}
+            </span>
+          ) : null}
+          {data.kcal ? <span>{Math.round(data.kcal)} kcal/Port.</span> : null}
+          {!data.minutes && !data.kcal && <span>fertig</span>}
+        </span>
       </span>
     </div>
   );
