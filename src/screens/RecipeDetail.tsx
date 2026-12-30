@@ -6,7 +6,8 @@ import { TrnTable } from '../components/TrnTable';
 import { macroSplit, recipeNutrition, scale } from '../lib/nutrition';
 import { useProfile } from '../lib/profile';
 import { allergenHits, DIFFICULTY_LABELS, ingredientName } from '../lib/recipe';
-import { useRecipe } from '../lib/recipes';
+import { useRecipes } from '../lib/recipes';
+import { StarRating } from '../components/StarRating';
 import { goBack } from '../lib/router';
 import { Placeholder } from './Placeholder';
 
@@ -23,12 +24,15 @@ function applySwaps(graph: RecipeGraph, swaps: Record<string, string>): RecipeGr
 }
 
 export function RecipeDetail({ id }: { id: string }) {
-  const recipe = useRecipe(id);
-  if (!recipe) return <Placeholder title="Rezept nicht gefunden" text="Vielleicht wurde es gelöscht." />;
-  return <RecipeView recipe={recipe} />;
+  const { recipes, examples, status } = useRecipes();
+  const recipe = recipes.find((r) => r.id === id);
+  if (!recipe) {
+    return status === 'loading' ? null : <Placeholder title="Rezept nicht gefunden" text="Vielleicht wurde es gelöscht." />;
+  }
+  return <RecipeView recipe={recipe} canRate={!examples} />;
 }
 
-function RecipeView({ recipe }: { recipe: Recipe }) {
+function RecipeView({ recipe, canRate }: { recipe: Recipe; canRate: boolean }) {
   const profile = useProfile();
   const [servings, setServings] = useState(recipe.servings);
   const [swaps, setSwaps] = useState<Record<string, string>>({});
@@ -161,6 +165,8 @@ function RecipeView({ recipe }: { recipe: Recipe }) {
             Original-Zutaten wiederherstellen
           </button>
         )}
+
+        {canRate && <StarRating recipeId={recipe.id} />}
 
         <div className="detail-actions">
           <button className="btn-primary" disabled>

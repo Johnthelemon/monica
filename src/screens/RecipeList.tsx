@@ -16,7 +16,7 @@ function normalize(s: string) {
 }
 
 export function RecipeList() {
-  const recipes = useRecipes();
+  const { recipes, examples, status } = useRecipes();
   const profile = useProfile();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
@@ -60,6 +60,13 @@ export function RecipeList() {
           ))}
         </div>
       </div>
+
+      {examples && status !== 'loading' && (
+        <p className="list-banner">
+          Das sind Beispielrezepte. Sobald das erste echte Rezept in der Cloud ist, verschwinden sie.
+        </p>
+      )}
+      {status === 'offline' && <p className="list-banner">Offline – du siehst die zuletzt geladenen Rezepte.</p>}
 
       <ul className="recipe-list">
         {visible.map((r) => (
