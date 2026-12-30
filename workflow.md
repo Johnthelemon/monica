@@ -23,7 +23,8 @@
 - ✔ 3.1/3.2 (Teil 1): ~110 Lebensmittel mit Nährwerten, Allergenen, Alternativen (`src/data/foods.ts`), 27 Funktionen (`src/data/actions.ts`)
 - ✔ 4.1–4.4: Graph → TRN (`src/lib/trn.ts`, getestet), Rezeptansicht, Nährwerte, Portionen; 4 Beispielrezepte
 - ✔ 5.1, 5.2, 5.4 (Allergien): Startliste, Suche nach Name/Zutat, Kategorien, Profil mit Allergien und „Tauschen“
-- ⏳ 0.3 Supabase-Account (Julius) → dann Phase 2 (Cloud)
+- ✔ 0.3 + 2.1–2.4, 2.6: Supabase-Projekt, Tabellen mit Sicherheitsregeln (`supabase/migrations/`), Foto-Bucket, Bewertungen pro Gerät, Autor-Login per E-Mail + Passwort (Code-Mail geht im Gratis-Plan nicht), Beispielrezepte als Rückfall
+- ⏳ Phase 6: Node-Editor
 
 ---
 
@@ -56,7 +57,7 @@
 | 2.1 | 🤖 | Datenmodell festlegen: `recipes` (Name, Kategorie, Portionen, Zeit, Niveau, Fotos, Quelle, Graph als JSON), `ratings` (Rezept, Sterne, Geräte-ID), `foods` (siehe Phase 3) |
 | 2.2 | 🤖 | Tabellen und Sicherheitsregeln in Supabase: Lesen dürfen alle, Rezepte schreiben nur Julius, Bewertungen alle (1 pro Gerät) |
 | 2.3 | 🤖 | Speicher-Bucket für Rezeptfotos |
-| 2.4 | 🤖 | Login nur für Julius (Magic Link per E-Mail). Das „+“ und Bearbeiten sind nur eingeloggt sichtbar. |
+| 2.4 | 🤖 | Login nur für Julius (E-Mail + Passwort; Konto von Hand in Supabase angelegt). Das „+“ und Bearbeiten sind nur eingeloggt sichtbar. |
 | 2.5 | 🤖 | Lokaler Gerätespeicher für Profil, Library, Sterne und Einkaufslisten (IndexedDB) |
 | 2.6 | 🤖 | 3–4 Beispielrezepte anlegen (z. B. die Gemüsepfanne aus dem Design), damit man etwas sieht |
 
