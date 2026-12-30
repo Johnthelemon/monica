@@ -10,17 +10,13 @@ export interface AuthState {
 }
 
 /*
- * Sign-in uses a 6-digit code sent by e-mail instead of a magic link: on the
- * iPhone a link would open Safari, whose storage is separate from the
- * home-screen app, so the app itself would stay signed out.
+ * Sign-in uses e-mail + password, not a magic link: on the iPhone a link would
+ * open Safari, whose storage is separate from the home-screen app, and the
+ * free Supabase plan does not allow editing the mail template to send a code.
+ * The author's account is created by hand in the Supabase dashboard.
  */
-export async function sendCode(email: string): Promise<void> {
-  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
-  if (error) throw error;
-}
-
-export async function verifyCode(email: string, token: string): Promise<void> {
-  const { error } = await supabase.auth.verifyOtp({ email, token, type: 'email' });
+export async function signIn(email: string, password: string): Promise<void> {
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) throw error;
 }
 

@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ALLERGEN_LABELS } from '../data/foods';
 import type { Allergen } from '../data/types';
 import { Icon } from '../components/Icon';
-import { sendCode, signOut, useAuth, verifyCode } from '../lib/auth';
+import { signIn, signOut, useAuth } from '../lib/auth';
 import { setProfile, useProfile } from '../lib/profile';
 import { goBack } from '../lib/router';
 
@@ -49,12 +49,11 @@ export function ProfileScreen() {
   );
 }
 
-/** Sign-in for the recipe author (Julius) with a 6-digit e-mail code. */
+/** Sign-in for the recipe author (Julius) with e-mail and password. */
 function AuthorLogin() {
   const auth = useAuth();
   const [email, setEmail] = useState('');
-  const [code, setCode] = useState('');
-  const [step, setStep] = useState<'email' | 'code'>('email');
+  const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -80,15 +79,10 @@ function AuthorLogin() {
     setBusy(true);
     setMessage(null);
     try {
-      if (step === 'email') {
-        await sendCode(email.trim());
-        setStep('code');
-        setMessage('Wir haben dir einen 6-stelligen Code per E-Mail geschickt.');
-      } else {
-        await verifyCode(email.trim(), code.trim());
-      }
+      await signIn(email.trim(), password);
+      setPassword('');
     } catch {
-      setMessage(step === 'email' ? 'Das hat nicht geklappt. Stimmt die E-Mail-Adresse?' : 'Der Code passt nicht oder ist abgelaufen.');
+      setMessage('E-Mail oder Passwort stimmt nicht – oder du bist offline.');
     } finally {
       setBusy(false);
     }
@@ -98,33 +92,24 @@ function AuthorLogin() {
     <form className="author-box" onSubmit={submit}>
       <h3>Rezept-Autor</h3>
       <p>Nur für das Anlegen und Bearbeiten von Rezepten. Zum Kochen braucht niemand ein Konto.</p>
-      {step === 'email' ? (
-        <label className="field">
-          <span>E-Mail</span>
-          <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-      ) : (
-        <label className="field">
-          <span>Code aus der E-Mail</span>
-          <input
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            pattern="[0-9]{6,8}"
-            required
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-          />
-        </label>
-      )}
+      <label className="field">
+        <span>E-Mail</span>
+        <input type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+      </label>
+      <label className="field">
+        <span>Passwort</span>
+        <input
+          type="password"
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+      </label>
       {message && <p className="author-message">{message}</p>}
       <button className="btn-primary" type="submit" disabled={busy}>
-        {step === 'email' ? 'Code schicken' : 'Anmelden'}
+        Anmelden
       </button>
-      {step === 'code' && (
-        <button type="button" className="link-button" onClick={() => setStep('email')}>
-          Andere E-Mail verwenden
-        </button>
-      )}
     </form>
   );
 }
